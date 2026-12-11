@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda & Filosofi — Manalagi Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+    .sim-toggle-group {
+      display: inline-flex;
+      background: #0e0c0a;
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+    .sim-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .sim-toggle-btn.active {
+      background: var(--grad-mango);
+      color: #140f08;
+    }
+    #heroCurvePath, #heroAreaPath {
+      transition: d 0.75s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .sim-metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+    }
+    .sim-metric-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .sim-metric-box strong {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+    }
+    .philo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-top: 2rem;
+    }
+    .quick-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    @media (max-width: 920px) {
+      .hero-split, .philo-grid, .quick-nav-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="beranda">
+  <header class="site-header">
+    <nav class="nav-capsule" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mango-icon" aria-hidden="true">🥭</span>
+        <span data-brand-name>Manalagi Data</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav-target="beranda">Beranda</a></li>
+        <li><a href="layanan.html" data-nav-target="layanan">7 Layanan</a></li>
+        <li><a href="rag-lab.html" data-nav-target="rag-lab">RAG AI Lab</a></li>
+        <li><a href="harga.html" data-nav-target="harga">Harga & Kalkulator</a></li>
+        <li><a href="konsultasi.html" data-nav-target="konsultasi">Konsultasi</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="konsultasi.html" class="btn btn-mango btn-sm nav-cta-desktop">Mulai Diskusi</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-expanded="false" aria-label="Buka Menu">☰</button>
+      </div>
+    </nav>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <ul>
+        <li><a href="index.html" data-nav-target="beranda">01. Beranda & Filosofi</a></li>
+        <li><a href="layanan.html" data-nav-target="layanan">02. 7 Layanan Data & AI</a></li>
+        <li><a href="rag-lab.html" data-nav-target="rag-lab">03. RAG AI Lab (Keyword vs Semantic)</a></li>
+        <li><a href="harga.html" data-nav-target="harga">04. Harga 3 Segmen & Kalkulator</a></li>
+        <li><a href="konsultasi.html" data-nav-target="konsultasi">05. Konsultasi Bisnis</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container hero-split">
+        <div class="reveal-up">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Konsultan Data, Keuangan & AI untuk UMKM</span>
+          <h1 class="page-title">
+            Biar Kami yang Hitung Datanya, <span class="text-mango-gradient">Anda Pulang Lebih Cepat untuk Keluarga.</span>
+          </h1>
+          <p class="page-lead">
+            <strong>Manalagi Data</strong> mengintegrasikan teknologi analisis data, otomatisasi ETL, dan kecerdasan buatan ke dalam usaha Anda—semanis dan semudah buah mangga Manalagi yang dapat dinikmati semua kalangan.
+          </p>
+          <div class="hero-cta-row">
+            <a href="layanan.html" class="btn btn-mango">Jelajahi 7 Layanan Kami →</a>
+            <a href="harga.html" class="btn btn-outline">Lihat Harga UMKM</a>
+          </div>
+        </div>
+
+        <div class="pebble-card reveal-up" style="transition-delay: 140ms;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div class="sim-toggle-group" role="group" aria-label="Mode Simulasi">
+              <button type="button" id="btnModeManual" class="sim-toggle-btn">Cara Manual</button>
+              <button type="button" id="btnModeAuto" class="sim-toggle-btn active">Otomasi Manalagi</button>
+            </div>
+            <span id="metricStatusBadge" class="mono" style="font-size: 0.72rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid rgba(16,185,129,0.4); color: #10b981;">
+              Otomasi Manalagi Data Aktif
+            </span>
+          </div>
+
+          <svg viewBox="0 0 400 175" width="100%" height="175" aria-label="Grafik Efisiensi Waktu & Pertumbuhan">
+            <defs>
+              <linearGradient id="mangoAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <line x1="10" y1="45" x2="390" y2="45" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+            <line x1="10" y1="95" x2="390" y2="95" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+            <line x1="10" y1="145" x2="390" y2="145" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+            <path id="heroAreaPath" d="M 10 145 C 90 138, 140 105, 210 78 C 280 52, 330 34, 390 20 L 390 170 L 10 170 Z" fill="url(#mangoAreaGrad)" />
+            <path id="heroCurvePath" d="M 10 145 C 90 138, 140 105, 210 78 C 280 52, 330 34, 390 20" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+
+          <div class="sim-metrics">
+            <div class="sim-metric-box">
+              <span>Waktu Rekap & Hitung</span>
+              <strong id="metricAdminHours">1,5 Jam / mgg</strong>
+            </div>
+            <div class="sim-metric-box">
+              <span>Waktu Luang Keluarga</span>
+              <strong id="metricFamilyHours">+16,5 Jam / mgg</strong>
+            </div>
+          </div>
+
+          <p id="heroSimCaption" style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.9rem;">
+            Tim Manalagi Data menangani pembersihan, ETL, hitungan keuangan, & dashboard—Anda pulang tepat waktu bersama keluarga.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="reveal-up">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Filosofi Mangga Manalagi</span>
+          <h2 style="font-size: clamp(1.65rem, 3vw, 2.35rem); margin-top: 0.85rem;">
+            Manis Hasilnya, Terjangkau Harganya, Dinikmati Semua Kalangan.
+          </h2>
+        </div>
+
+        <div class="philo-grid">
+          <article class="pebble-card reveal-up">
+            <span class="mono" style="color: var(--mango-light); font-size: 0.8rem;">01 / INKLUSIF</span>
+            <h3 style="margin: 0.5rem 0; font-size: 1.2rem;">Bukan Cuma Milik Korporasi Besar</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Sama seperti mangga Manalagi yang disukai seluruh lapisan masyarakat, kami menyediakan struktur harga khusus bagi <strong>UMKM, Individu, hingga Korporasi</strong> tanpa mengorbankan kualitas teknologi.
+            </p>
+          </article>
+
+          <article class="pebble-card-alt reveal-up" style="transition-delay: 110ms;">
+            <span class="mono" style="color: var(--mango-gold); font-size: 0.8rem;">02 / PRAKTIS</span>
+            <h3 style="margin: 0.5rem 0; font-size: 1.2rem;">Tanpa Istilah Teknis yang Bikin Pusing</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Anda tidak perlu belajar coding atau rumus rumit. Kami menyulap tumpukan nota, file Excel, dan chat pesanan menjadi laporan bersih yang langsung bisa dipakai mengambil keputusan.
+            </p>
+          </article>
+
+          <article class="pebble-card reveal-up" style="transition-delay: 220ms;">
+            <span class="mono" style="color: var(--mango-leaf); font-size: 0.8rem;">03 / BERMAKNA</span>
+            <h3 style="margin: 0.5rem 0; font-size: 1.2rem;">Teknologi yang Mengembalikan Waktu</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Tujuan akhir teknologi bukanlah grafik yang rumit, melainkan membuat usaha Anda berjalan rapi sehingga Anda punya lebih banyak waktu berkualitas bersama keluarga di rumah.
+            </p>
+          </article>
+        </div>
+
+        <div style="margin-top: 4rem;" class="reveal-up">
+          <h3 style="font-size: 1.35rem;">Pilih Halaman yang Ingin Anda Eksplorasi</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">Kami membagi informasi ke halaman terpisah agar ringkas dan nyaman dibaca:</p>
+
+          <div class="quick-nav-grid">
+            <a href="layanan.html" class="pebble-card quick-card">
+              <div>
+                <span class="mono" style="color: var(--mango-light); font-size: 0.78rem;">HALAMAN 02</span>
+                <h4 style="margin-top: 0.4rem; font-size: 1.08rem;">7 Layanan Data & AI</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">Dari pembersihan data, ETL, BI, Machine Learning, hingga RAG.</p>
+              </div>
+              <span style="color: var(--mango-gold); font-weight: 700; font-size: 0.85rem;">Buka Katalog →</span>
+            </a>
+
+            <a href="rag-lab.html" class="pebble-card-alt quick-card">
+              <div>
+                <span class="mono" style="color: var(--mango-orange); font-size: 0.78rem;">HALAMAN 03</span>
+                <h4 style="margin-top: 0.4rem; font-size: 1.08rem;">Laboratorium RAG AI</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">Uji langsung beda Keyword Search vs Semantic Search.</p>
+              </div>
+              <span style="color: var(--mango-gold); font-weight: 700; font-size: 0.85rem;">Coba Simulasi →</span>
+            </a>
+
+            <a href="harga.html" class="pebble-card quick-card">
+              <div>
+                <span class="mono" style="color: var(--mango-leaf); font-size: 0.78rem;">HALAMAN 04</span>
+                <h4 style="margin-top: 0.4rem; font-size: 1.08rem;">Harga & Kalkulator</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">Bandingkan paket UMKM, Individu, dan Korporasi.</p>
+              </div>
+              <span style="color: var(--mango-gold); font-weight: 700; font-size: 0.85rem;">Hitung Biaya →</span>
+            </a>
+
+            <a href="konsultasi.html" class="pebble-card-alt quick-card">
+              <div>
+                <span class="mono" style="color: var(--mango-light); font-size: 0.78rem;">HALAMAN 05</span>
+                <h4 style="margin-top: 0.4rem; font-size: 1.08rem;">Konsultasi Usaha</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">Ceritakan tantangan usaha Anda dan jadwalkan obrolan.</p>
+              </div>
+              <span style="color: var(--mango-gold); font-weight: 700; font-size: 0.85rem;">Mulai Obrolan →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <span class="brand-mango-icon" aria-hidden="true">🥭</span>
+            <span data-brand-name>Manalagi Data</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.9rem; max-width: 380px;">
+            Seperti mangga Manalagi yang manis dan dinikmati semua kalangan, kami menghadirkan teknologi data, keuangan, dan AI yang terjangkau agar Anda punya lebih banyak waktu untuk keluarga.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mango-light);">Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda & Simulator Waktu</a></li>
+            <li><a href="layanan.html">Katalog 7 Layanan</a></li>
+            <li><a href="rag-lab.html">Lab RAG Keyword vs Semantic</a></li>
+            <li><a href="harga.html">Paket UMKM, Individu & Korporasi</a></li>
+            <li><a href="konsultasi.html">Konsultasi Gratis 15 Menit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mango-light);">Kontak Langsung</h4>
+          <ul class="footer-links">
+            <li>WhatsApp: <a href="#" data-brand-wa target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a></li>
+            <li>Email: <a href="#" data-brand-email>halo@manalagidata.id</a></li>
+            <li style="color: var(--text-muted); font-size: 0.84rem;">Senin – Sabtu, 09.00 – 18.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <span data-brand-name>Manalagi Data</span>. Dibangun modular dengan sepenuh hati.</span>
+        <span class="mono">UMKM • Individu • Korporasi</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
