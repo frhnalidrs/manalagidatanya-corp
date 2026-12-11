@@ -20,8 +20,3 @@ manalagi-data/
 │   └── pages.js        # Logika interaktif spesifik per halaman
 └── README.md
 ```
-
-## Cara Menjalankan & Mengedit
-1. Ekstrak folder `manalagi-data` ke komputer Anda.
-2. Buka folder di **Visual Studio Code** (atau langsung klik ganda `index.html` di browser—tidak butuh build tools atau server rumit).
-3. Untuk mengganti nomor WhatsApp, email, atau harga paket, cukup edit file `js/config.js` dan perubahan otomatis berlaku di seluruh 5 halaman.
